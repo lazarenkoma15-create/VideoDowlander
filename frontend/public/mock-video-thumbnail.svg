@@ -1,0 +1,29 @@
+<svg width="1280" height="720" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="640" y1="0" x2="640" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17342E"/>
+      <stop offset="0.58" stop-color="#315D50"/>
+      <stop offset="1" stop-color="#0A1110"/>
+    </linearGradient>
+    <linearGradient id="mountain" x1="650" y1="250" x2="650" y2="690" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B8C9C1"/>
+      <stop offset="0.18" stop-color="#567068"/>
+      <stop offset="1" stop-color="#101917"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0" cy="0" r="1" gradientTransform="translate(930 170) rotate(90) scale(225)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9EEDC5" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#4AE299" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <rect width="1280" height="720" fill="url(#sun)"/>
+  <circle cx="930" cy="170" r="55" fill="#A3E4C2" fill-opacity="0.72"/>
+  <path d="M0 566L188 418L320 500L539 257L703 444L817 343L1002 525L1132 414L1280 536V720H0V566Z" fill="url(#mountain)"/>
+  <path d="M370 475L539 257L632 362L574 346L540 392L509 354L455 447L370 475Z" fill="#DDE8E3" fill-opacity="0.72"/>
+  <path d="M0 617C206 563 351 572 530 621C733 677 922 569 1280 604V720H0V617Z" fill="#0B1210"/>
+  <path d="M492 720C596 606 677 563 778 539C693 596 642 650 623 720H492Z" fill="#2C453D"/>
+  <g opacity="0.88">
+    <circle cx="640" cy="360" r="61" fill="#07100C" fill-opacity="0.66"/>
+    <path d="M625 327L672 360L625 393V327Z" fill="#62E5A2"/>
+  </g>
+</svg>

@@ -1,0 +1,144 @@
+.video-card {
+  overflow: hidden;
+  margin-top: 28px;
+  background: rgba(18, 23, 22, 0.96);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  animation: card-enter 320ms ease-out;
+}
+
+.video-card__preview {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #090d0c;
+}
+
+.video-card__thumbnail {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-card__duration {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 5px 9px;
+  color: #f6faf8;
+  background: rgba(5, 8, 7, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 7px;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+}
+
+.video-card__content {
+  padding: 24px;
+}
+
+.video-card__heading {
+  margin-bottom: 23px;
+}
+
+.video-card__eyebrow {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.video-card__title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: clamp(1.15rem, 3vw, 1.4rem);
+  line-height: 1.35;
+}
+
+.video-card__download {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  margin-top: 16px;
+  padding: 14px 18px;
+  color: #07130d;
+  background: var(--accent);
+  border: 0;
+  border-radius: 11px;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.video-card__download svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.video-card__download:hover:not(:disabled) {
+  background: var(--accent-hover);
+  box-shadow: 0 8px 24px rgba(59, 218, 140, 0.2);
+  transform: translateY(-1px);
+}
+
+.video-card__download:focus-visible {
+  outline: 3px solid rgba(59, 218, 140, 0.3);
+  outline-offset: 2px;
+}
+
+.video-card__download:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.video-card__notice {
+  min-height: 20px;
+  margin: 10px 0 -2px;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .video-card {
+    margin-top: 22px;
+    border-radius: 16px;
+  }
+
+  .video-card__content {
+    padding: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-card {
+    animation: none;
+  }
+}
