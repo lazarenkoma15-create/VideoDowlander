@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("VideoDownloader.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b7dc6709f6f0155fecd58e54b5dd083c85db6f62")]
 [assembly: System.Reflection.AssemblyProductAttribute("VideoDownloader.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("VideoDownloader.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

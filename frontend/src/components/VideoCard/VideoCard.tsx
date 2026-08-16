@@ -6,6 +6,7 @@ type VideoCardProps = {
   video: Video
   selectedFormatId: string
   downloadNotice: string
+  isDownloading: boolean
   onFormatChange: (formatId: string) => void
   onDownload: () => void
 }
@@ -26,6 +27,7 @@ function VideoCard({
   video,
   selectedFormatId,
   downloadNotice,
+  isDownloading,
   onFormatChange,
   onDownload,
 }: VideoCardProps) {
@@ -58,12 +60,12 @@ function VideoCard({
           className="video-card__download"
           type="button"
           onClick={onDownload}
-          disabled={!selectedFormatId}
+          disabled={!selectedFormatId || isDownloading}
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14" />
           </svg>
-          Скачать видео
+          {isDownloading ? 'Подготовка...' : 'Скачать видео'}
         </button>
 
         <p className="video-card__notice" aria-live="polite">

@@ -1,6 +1,18 @@
 @VideoDownloader.Api_HostAddress = http://localhost:5290
 
-GET {{VideoDownloader.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+POST {{VideoDownloader.Api_HostAddress}}/api/video/info
+Content-Type: application/json
+
+{
+  "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+}
 
 ###
+
+POST {{VideoDownloader.Api_HostAddress}}/api/video/download
+Content-Type: application/json
+
+{
+  "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+  "formatId": "137"
+}

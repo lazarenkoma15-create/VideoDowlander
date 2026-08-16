@@ -31,3 +31,4 @@ C:\Users\Черепаха\Desktop\VideoDowlander\backend\VideoDownloader.Api\obj
 C:\Users\Черепаха\Desktop\VideoDowlander\backend\VideoDownloader.Api\obj\Debug\net10.0\VideoDownloader.Api.pdb
 C:\Users\Черепаха\Desktop\VideoDowlander\backend\VideoDownloader.Api\obj\Debug\net10.0\VideoDownloader.Api.genruntimeconfig.cache
 C:\Users\Черепаха\Desktop\VideoDowlander\backend\VideoDownloader.Api\obj\Debug\net10.0\ref\VideoDownloader.Api.dll
+C:\Users\Черепаха\Desktop\VideoDowlander\backend\VideoDownloader.Api\obj\Debug\net10.0\VideoDownloader.Api.sourcelink.json

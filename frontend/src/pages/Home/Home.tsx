@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import UrlInput from '../../components/UrlInput/UrlInput'
 import VideoCard from '../../components/VideoCard/VideoCard'
-import { getVideoInfo } from '../../services/videoApi'
+import { downloadVideo, getVideoInfo } from '../../services/videoApi'
 import type { Video, VideoFormat } from '../../types/Video'
 import './Home.css'
 
@@ -19,9 +19,11 @@ const getBestFormatId = (formats: VideoFormat[]) =>
 
 function Home() {
   const [url, setUrl] = useState('')
+  const [loadedVideoUrl, setLoadedVideoUrl] = useState('')
   const [video, setVideo] = useState<Video | null>(null)
   const [selectedFormatId, setSelectedFormatId] = useState('')
   const [isLoading, setIsLoading] = useState(false)
+  const [isDownloading, setIsDownloading] = useState(false)
   const [error, setError] = useState('')
   const [downloadNotice, setDownloadNotice] = useState('')
 
@@ -36,6 +38,7 @@ function Home() {
     if (!trimmedUrl) {
       setError('Пожалуйста, вставьте ссылку.')
       setVideo(null)
+      setLoadedVideoUrl('')
       setSelectedFormatId('')
       setDownloadNotice('')
       return
@@ -44,31 +47,58 @@ function Home() {
     setIsLoading(true)
     setError('')
     setVideo(null)
+    setLoadedVideoUrl('')
     setSelectedFormatId('')
     setDownloadNotice('')
 
     try {
       const videoInfo = await getVideoInfo(trimmedUrl)
       setVideo(videoInfo)
+      setLoadedVideoUrl(trimmedUrl)
       setSelectedFormatId(getBestFormatId(videoInfo.formats))
-    } catch {
-      setError('Не удалось получить информацию о видео.')
+    } catch (requestError) {
+      setError(
+        requestError instanceof Error
+          ? requestError.message
+          : 'Не удалось получить информацию о видео.',
+      )
     } finally {
       setIsLoading(false)
     }
   }
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     const selectedFormat = video?.formats.find(
       (format) => format.id === selectedFormatId,
     )
 
-    if (!selectedFormat) {
+    if (!selectedFormat || !loadedVideoUrl) {
       return
     }
 
-    console.log('Выбран формат для скачивания:', selectedFormat)
-    setDownloadNotice('Backend скачивания пока не подключён')
+    setIsDownloading(true)
+    setDownloadNotice('Подготавливаем видео...')
+
+    try {
+      const result = await downloadVideo(loadedVideoUrl, selectedFormat.id)
+      const objectUrl = URL.createObjectURL(result.blob)
+      const link = document.createElement('a')
+      link.href = objectUrl
+      link.download = result.fileName
+      document.body.append(link)
+      link.click()
+      link.remove()
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000)
+      setDownloadNotice('Скачивание началось')
+    } catch (downloadError) {
+      setDownloadNotice(
+        downloadError instanceof Error
+          ? downloadError.message
+          : 'Не удалось скачать видео.',
+      )
+    } finally {
+      setIsDownloading(false)
+    }
   }
 
   return (
@@ -118,6 +148,7 @@ function Home() {
               video={video}
               selectedFormatId={selectedFormatId}
               downloadNotice={downloadNotice}
+              isDownloading={isDownloading}
               onFormatChange={(formatId) => {
                 setSelectedFormatId(formatId)
                 setDownloadNotice('')
@@ -127,7 +158,7 @@ function Home() {
           )}
         </section>
 
-        <p className="home__footer">Поддержка популярных видеосервисов появится после подключения API</p>
+        <p className="home__footer">Сейчас поддерживаются ссылки YouTube</p>
       </div>
     </main>
   )
